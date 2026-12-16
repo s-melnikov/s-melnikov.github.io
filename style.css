@@ -218,6 +218,8 @@ img { display: block; max-width: 100%; }
 .work-company a:hover span { transform: translate(3px, -3px); }
 .work-company > span { color: var(--muted); font-size: .85rem; }
 .work-description { max-width: 31rem; margin: .2rem 0 0; color: var(--muted); font-size: .96rem; line-height: 1.65; }
+.work-description a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.work-description a:hover { color: var(--accent-strong); }
 .work-period { padding-top: .45rem; white-space: nowrap; }
 
 .expertise { background: #0c1621; }
