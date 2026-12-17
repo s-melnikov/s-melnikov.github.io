@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f8f4" />
+  <meta name="description" content="Wayline turns any subject into a personal AI-powered learning path. Learn what matters, at your level, on your schedule." />
+  <title>Wayline — Learn anything. Find your way.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,450;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #172528; --muted: #647274; --bg: #f8f8f4; --white: #fff;
+      --dark: #172625; --lime: #d7ee85; --lime-deep: #b7d764; --cream: #f4f4eb;
+      --border: #e4e9e1; --teal: #e4f1ed; --purple: #ede8f8; --shadow: 0 24px 70px rgba(20,37,34,.10);
+      --font: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+    :focus-visible { outline: 3px solid #91ac42; outline-offset: 3px; }
+    .container { width: min(1240px, calc(100% - 88px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 20; top: 0; background: rgba(248,248,244,.94); border-bottom: 1px solid rgba(208,219,208,.72); backdrop-filter: blur(18px); }
+    .nav { min-height: 82px; display: flex; align-items: center; gap: 30px; justify-content: space-between; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; font-size: 23px; font-weight: 800; letter-spacing: -.075em; white-space: nowrap; }
+    .brand-mark { width: 35px; height: 35px; border-radius: 12px; background: var(--ink); position: relative; display: grid; place-items: center; transform: rotate(-8deg); }
+    .brand-mark svg { transform: rotate(8deg); }
+    .nav-links { display: flex; align-items: center; gap: 35px; color: #52615f; font-size: 13px; font-weight: 700; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: #121b19; }
+    .nav-action { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding: 13px 19px; border: 1px solid var(--ink); border-radius: 100px; color: var(--white); background: var(--ink); font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+    .nav-action:hover, .button-primary:hover { transform: translateY(-2px); background: #314441; }
+    .nav-action svg, .button-primary svg, .button-secondary svg { width: 17px; height: 17px; }
+    .mobile-links { display: none; }
+    .menu-toggle { display: none; align-items: center; justify-content: center; border: 1px solid var(--border); background: white; width: 42px; height: 42px; border-radius: 12px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: #4b5a54; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
+    .eyebrow-dot { width: 7px; height: 7px; display: inline-block; border-radius: 100%; background: #9abb56; }
+    .hero { overflow: hidden; position: relative; padding: 91px 0 102px; }
+    .hero::after { content: ''; pointer-events: none; position: absolute; width: 700px; height: 700px; top: -365px; right: -310px; border-radius: 50%; border: 130px solid rgba(222,232,193,.28); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 45px; align-items: center; position: relative; z-index: 1; }
+    .hero-copy { padding: 20px 0 16px; }
+    .hero h1 { margin: 26px 0 25px; font-size: clamp(62px, 6.05vw, 92px); font-weight: 600; line-height: 1.035; letter-spacing: -.09em; }
+    .hero h1 em { font-family: 'Newsreader', Georgia, serif; font-weight: 450; letter-spacing: -.065em; color: #78974f; }
+    .hero-lead { max-width: 482px; color: #63716c; font-size: 17px; line-height: 1.78; margin: 0 0 31px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .button-primary { border: 1px solid var(--ink); background: var(--ink); color: white; border-radius: 100px; min-height: 52px; padding: 0 21px; display: inline-flex; gap: 23px; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .button-secondary { border: 1px solid #d4dfd1; background: transparent; color: var(--ink); border-radius: 100px; min-height: 52px; padding: 0 22px; display: inline-flex; gap: 10px; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; transition: background .2s; }
+    .button-secondary:hover { background: white; }
+    .micro-proof { display: flex; align-items: center; gap: 11px; color: #7a8980; margin-top: 31px; font-size: 11px; font-weight: 600; }
+    .micro-proof svg { color: #83a350; }
+    .hero-stage { min-width: 0; position: relative; padding: 24px 0 28px 17px; }
+    .halo { position: absolute; width: 440px; height: 440px; background: #e1efc3; border-radius: 50%; right: -40px; top: -12px; filter: blur(1px); z-index: -1; }
+    .app-window { background: white; border: 1px solid #dfe5df; border-radius: 20px; box-shadow: 0 22px 65px rgba(26,44,37,.13); overflow: hidden; transform: rotate(-1.3deg); }
+    .window-bar { background: #fbfcf9; border-bottom: 1px solid #e8eee8; height: 49px; display: flex; align-items: center; gap: 6px; padding: 0 19px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #e5e9e4; }
+    .dot:first-child { background: #f1c7bd; }.dot:nth-child(2) { background: #f5dfad; }.dot:nth-child(3) { background: #bfd9c5; }
+    .window-url { margin: auto; font-size: 10px; font-weight: 600; color: #9aaba1; padding-right: 35px; }
+    .app-body { display: grid; grid-template-columns: 170px minmax(0,1fr); min-height: 365px; }
+    .app-rail { background: #f7faf6; padding: 22px 13px 15px; border-right: 1px solid #edf0e9; }
+    .rail-heading { font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #99a59c; margin: 0 0 16px 8px; }
+    .rail-item { display: flex; align-items: center; gap: 10px; font-size: 10px; color: #77877d; padding: 10px 8px; border-radius: 7px; margin-bottom: 4px; white-space: nowrap; }
+    .rail-item.active { background: #e7efdc; color: #30402e; font-weight: 800; }
+    .rail-icon { width: 14px; height: 14px; border: 1.3px solid #c1ccc1; border-radius: 4px; display: inline-block; flex: none; }
+    .rail-item.active .rail-icon { background: #bfd794; border-color: #9fb97c; }
+    .rail-separator { height: 1px; background: #e3ebe1; margin: 15px 7px; }
+    .mini-progress { background: white; border: 1px solid #e8eee6; border-radius: 10px; margin-top: 16px; padding: 11px 9px; }
+    .mini-progress .k { color: #7b8b7b; font-size: 9px; }.mini-progress .v { font-weight: 800; font-size: 15px; margin-top: 5px; }
+    .progress-track { height: 5px; background: #eaf0e3; border-radius: 9px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { width: 38%; height: 100%; background: #a4c26c; border-radius: 9px; }
+    .lesson-pane { padding: 25px 27px 24px; min-width: 0; }
+    .lesson-overline { color: #8e9c92; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .lesson-pane h3 { margin: 10px 0 11px; font-size: 24px; line-height: 1.16; letter-spacing: -.06em; font-weight: 700; }
+    .lesson-meta { color: #899a8d; font-size: 10px; }
+    .lesson-divider { height: 1px; background: #eef0e9; margin: 20px 0; }
+    .lesson-pane h4 { font-size: 11px; margin: 0 0 9px; letter-spacing: -.025em; }.lesson-pane p { color: #839188; font-size: 10px; line-height: 1.76; margin: 0 0 12px; }
+    .lesson-note { display: flex; gap: 12px; align-items: flex-start; background: #f3f8e9; border: 1px solid #e4eed0; padding: 13px; border-radius: 11px; margin-top: 14px; }
+    .lesson-note .spark { color: #6a8f48; }.lesson-note strong { font-size: 10px; }.lesson-note small { display: block; font-size: 9px; color: #82927d; margin-top: 5px; line-height: 1.55; }
+    .lesson-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 9px; color: #8b9b8e; }
+    .next-pill { color: #2f4328; background: #d9e8ba; border-radius: 6px; padding: 8px 11px; font-weight: 800; }
+    .float-card { position: absolute; box-shadow: 0 12px 35px rgba(23,43,31,.14); background: #fff; border: 1px solid #e9eee5; border-radius: 14px; z-index: 2; }
+    .float-pace { right: -18px; top: 6px; width: 160px; padding: 13px 14px; transform: rotate(6deg); }.float-pace .caption { color: #99a599; font-size: 9px; font-weight: 700; margin-bottom: 6px; }.float-pace .main { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 800; letter-spacing: -.035em; }.float-pace .small { color: #95a19a; font-size: 9px; margin-top: 7px; }
+    .float-badge { bottom: 8px; left: -20px; display: flex; gap: 10px; align-items: center; padding: 12px 16px; transform: rotate(5deg); }.float-badge .round { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 10px; background: #eaf4d6; color: #678a42; }.float-badge strong { display: block; font-size: 11px; }.float-badge span:last-child { color: #8c9a90; font-size: 9px; display: block; margin-top: 3px; }
+    .principles { background: #edf2e8; border-top: 1px solid #e1e9dc; border-bottom: 1px solid #e1e9dc; }
+    .principles-inner { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .principle { padding: 26px 25px; display: flex; gap: 16px; align-items: center; justify-content: center; position: relative; }
+    .principle:not(:last-child)::after { content: ''; position: absolute; width: 1px; height: 37px; background: #d4dfcc; right: 0; top: calc(50% - 18px); }
+    .principle .num { width: 36px; height: 36px; flex: none; border: 1px solid #cddbc6; border-radius: 12px; display: grid; place-items: center; color: #628453; font-size: 15px; font-weight: 800; }
+    .principle strong { display: block; font-size: 13px; letter-spacing: -.015em; }.principle span { display: block; color: #7c8f7f; font-size: 11px; margin-top: 4px; }
+    .section { padding: 111px 0; }
+    .section-heading { max-width: 650px; }
+    .section-heading h2 { font-size: clamp(39px, 4.2vw, 60px); line-height: 1.11; font-weight: 600; letter-spacing: -.072em; margin: 17px 0 17px; }.section-heading h2 em { font-family: 'Newsreader', Georgia, serif; font-weight: 450; color: #809d55; }
+    .section-heading p { max-width: 510px; font-size: 15px; line-height: 1.8; color: #78867d; margin: 0; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; margin-top: 48px; }
+    .step { border: 1px solid #e3e9df; border-radius: 19px; background: white; padding: 28px 27px 22px; min-height: 324px; position: relative; overflow: hidden; }
+    .step-num { background: #f0f3e7; color: #677f4f; font-weight: 800; font-size: 11px; padding: 8px 10px; border-radius: 100px; display: inline-block; }
+    .step h3 { margin: 18px 0 9px; font-size: 20px; font-weight: 700; letter-spacing: -.047em; }
+    .step p { margin: 0; color: #87918a; line-height: 1.7; font-size: 12px; max-width: 250px; }
+    .step-visual { position: relative; margin-top: 23px; border-radius: 12px; background: #f7f9f4; min-height: 91px; padding: 13px; border: 1px solid #edf1e9; }
+    .step-input { border: 1px solid #dde7d7; background: white; border-radius: 8px; color: #66776c; font-size: 11px; padding: 11px; box-shadow: 0 3px 8px rgba(14,32,14,.025); }
+    .step-input .cursor { display: inline-block; background: #7f9b53; height: 11px; width: 1.5px; vertical-align: middle; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+    .options-row { display: flex; gap: 6px; flex-wrap: wrap; }.option { border-radius: 6px; font-size: 10px; background: white; border: 1px solid #e0e8da; padding: 9px 10px; color: #829085; }.option.selected { background: #e3edcc; color: #4b683b; border-color: #bfd4aa; font-weight: 700; }
+    .step-lesson { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 10px; color: #556457; }.step-lesson b { margin-left: auto; color: #a1ab9f; font-size: 9px; }.step-check { background: #d1e6b5; border-radius: 50%; width: 15px; height: 15px; display: grid; place-items: center; color: #466c35; font-size: 10px; flex: none; }
+    .demo-wrap { padding: 105px 0 110px; background: #172624; color: white; position: relative; overflow: hidden; }
+    .demo-wrap::before { content: ''; position: absolute; width: 530px; height: 530px; border-radius: 50%; border: 95px solid rgba(206,229,137,.055); top: -310px; right: -30px; }
+    .demo-wrap .eyebrow { color: #a8c58a; }.demo-wrap .section-heading h2 { color: #fff; }.demo-wrap .section-heading p { color: #9db0a4; }
+    .demo-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; margin-top: 46px; position: relative; }
+    .demo-input-panel { background: #f8f9f5; color: var(--ink); border-radius: 20px; padding: 30px; }
+    .demo-input-panel .field-label { display: block; font-weight: 700; font-size: 12px; margin-bottom: 10px; }
+    .demo-input-panel textarea { width: 100%; min-height: 113px; border: 1px solid #dce5d8; border-radius: 11px; resize: vertical; outline: none; padding: 14px 15px; font-size: 14px; line-height: 1.5; background: white; color: var(--ink); transition: border-color .2s; }
+    .demo-input-panel textarea:focus { border-color: #9fbd68; box-shadow: 0 0 0 3px rgba(159,189,104,.14); }
+    .helper { font-size: 10px; color: #9aa79d; margin-top: 11px; }
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 23px; }
+    .topic-pill { padding: 9px 12px; border-radius: 100px; border: 1px solid #dce6d6; color: #6c7d6a; background: white; font-size: 11px; font-weight: 700; transition: .2s ease; }
+    .topic-pill:hover, .topic-pill.active { color: #33492b; background: #e5eecf; border-color: #c9dfa9; }
+    .form-sep { height: 1px; background: #e7ece4; margin: 20px 0 22px; }
+    .field-sub { color: #929e95; font-size: 11px; font-weight: 500; margin: -4px 0 12px; }
+    .duration-group { display: flex; gap: 7px; margin-bottom: 19px; }.duration-btn { flex: 1; min-height: 40px; background: white; border: 1px solid #dfe7dd; border-radius: 9px; color: #68796d; font-size: 12px; font-weight: 800; }.duration-btn[aria-pressed="true"] { background: #e8efd9; border-color: #a8c77a; color: #466332; }
+    .select-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 21px; }.select-row label { font-size: 12px; font-weight: 700; }.select-row select { width: 50%; appearance: none; border: 1px solid #dce5d8; background: white; border-radius: 9px; font-size: 12px; color: #516654; padding: 10px 12px; }
+    .generate-btn { border: none; background: var(--ink); color: white; font-size: 13px; font-weight: 800; width: 100%; min-height: 50px; border-radius: 10px; display: flex; justify-content: center; align-items: center; gap: 11px; transition: background .2s, transform .2s; }.generate-btn:hover { background: #324840; transform: translateY(-1px); }
+    .demo-disclaimer { margin: 14px 0 0; font-size: 10px; line-height: 1.55; color: #97a399; }
+    .preview-panel { color: var(--ink); background: white; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; min-width: 0; }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 19px; border-bottom: 1px solid #ecf0e9; }.preview-top .tiny { color: #9daa9a; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.preview-chip { background: #eef5df; color: #62814b; padding: 8px 10px; border-radius: 100px; font-size: 10px; font-weight: 800; }
+    .preview-panel h3 { margin: 19px 0 8px; font-size: 25px; letter-spacing: -.06em; line-height: 1.2; }
+    .preview-sub { color: #829084; font-size: 11px; line-height: 1.5; }.module-list { margin-top: 17px; flex: 1; }.module { margin: 0 0 11px; padding: 14px 14px 12px; border: 1px solid #e5ece3; border-radius: 12px; background: #fcfdfa; }
+    .module-header { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 12px; margin-bottom: 11px; }.module-number { width: 22px; height: 22px; display: grid; place-items: center; font-size: 10px; color: #6e8d55; border-radius: 7px; background: #e9f1dc; }.module-info { color: #a2b0a5; font-weight: 700; font-size: 10px; margin-left: auto; }
+    .module-items { padding-left: 31px; }.module-lesson { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 7px 0; font-size: 11px; color: #7c8c80; }.module-lesson span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.module-lesson b { font-size: 10px; font-weight: 500; color: #a9b5aa; white-space: nowrap; }
+    .preview-foot { border-top: 1px solid #edf1eb; padding-top: 18px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }.preview-foot strong { display: block; font-size: 13px; }.preview-foot small { display: block; color: #97a69b; font-size: 10px; margin-top: 4px; }
+    .lesson-preview-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dbe5d6; background: #f2f7e9; color: #4d6a3b; border-radius: 100px; padding: 12px 15px; font-size: 11px; font-weight: 800; }.lesson-preview-btn:hover { background: #e8f1db; }
+    .feature-head { max-width: 720px; margin-bottom: 47px; }
+    .features-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+    .feature { min-height: 248px; padding: 28px; border: 1px solid #e3e8e1; border-radius: 20px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .feature:first-child { grid-row: span 2; background: #e8f0db; border-color: #dae6cb; min-height: 514px; position: relative; overflow: hidden; }.feature:nth-child(3) { background: #f1ecf8; }.feature:nth-child(4) { background: #f5f5ec; }
+    .feature-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #f4f6ed; color: #517b4e; }
+    .feature:nth-child(1) .feature-icon { background: #d2e3b8; }
+    .feature h3 { font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.05em; margin: 0 0 9px; }.feature p { color: #7b8b7d; line-height: 1.66; font-size: 12px; margin: 0; }.feature:first-child h3 { font-size: 30px; max-width: 230px; }
+    .feature-graphic { height: 218px; display: grid; align-content: center; justify-items: center; position: relative; }
+    .orbit-ring { width: 203px; height: 203px; border: 1px solid #b7cba6; border-radius: 50%; position: absolute; transform: rotate(-23deg) scaleX(.81); }.orbit-ring.r2 { transform: rotate(36deg) scaleX(.81); }.orbit-ring.r3 { transform: rotate(83deg) scaleX(.81); }.orbit-center { position: relative; z-index: 1; background: #193028; color: #d8f19a; width: 105px; height: 105px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 13px; font-weight: 800; line-height: 1.4; box-shadow: 0 12px 35px rgba(18,43,26,.17); }
+    .orbit-tag { position: absolute; border-radius: 100px; z-index: 2; background: white; color: #5b7752; box-shadow: 0 7px 18px rgba(27,58,27,.08); padding: 9px 12px; font-size: 10px; font-weight: 800; }.orbit-tag.t1 { top: 7px; left: 16px; }.orbit-tag.t2 { top: 42px; right: 4px; }.orbit-tag.t3 { bottom: 10px; left: 12px; }
+    .roadmap { background: #eff2e9; padding: 103px 0; }.roadmap-grid { display: grid; grid-template-columns: .77fr 1.23fr; align-items: start; gap: 65px; }.roadmap .section-heading h2 { font-size: clamp(39px, 4.1vw, 58px); }.roadmap-lines { display: grid; gap: 12px; }.roadmap-line { display: grid; grid-template-columns: 96px 1fr; gap: 21px; padding: 23px 24px; background: rgba(255,255,255,.72); border-radius: 15px; border: 1px solid #e2e8dc; }.roadmap-phase { color: #59794c; font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding-top: 2px; }.roadmap-line h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; letter-spacing: -.035em; }.roadmap-line p { margin: 0; font-size: 12px; line-height: 1.7; color: #829080; }.roadmap-line:first-child { background: #e3edcf; border-color: #d4e4bc; }
+    .closing { padding: 111px 0 113px; text-align: center; }.closing .eyebrow { justify-content: center; }.closing h2 { font-size: clamp(46px,6.2vw,85px); font-weight: 600; line-height: 1.05; letter-spacing: -.082em; max-width: 920px; margin: 24px auto 20px; }.closing h2 em { color: #8ca65a; font-family: 'Newsreader',Georgia,serif; font-weight: 400; }.closing p { max-width: 500px; margin: 0 auto 28px; color: #7a8980; font-size: 15px; line-height: 1.75; }.closing .button-primary { margin: auto; }
+    .footer { border-top: 1px solid #e1e7de; padding: 26px 0 34px; }.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }.footer .brand { font-size: 21px; }.footer .brand-mark { width: 30px; height: 30px; border-radius: 10px; }.footer-note { color: #95a299; font-size: 11px; }.footer-links { display: flex; gap: 22px; color: #697b6d; font-size: 12px; font-weight: 700; }
+    dialog { border: 1px solid #e0e9db; border-radius: 19px; width: min(540px, calc(100vw - 32px)); padding: 0; box-shadow: 0 35px 100px rgba(10,27,19,.25); color: var(--ink); }
+    dialog::backdrop { background: rgba(11,26,22,.55); backdrop-filter: blur(4px); }
+    .modal-top { padding: 20px 24px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0e9; }.modal-top strong { font-size: 12px; color: #839481; text-transform: uppercase; letter-spacing: .1em; }.close-modal { background: #f3f5ef; border: 0; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; font-size: 18px; color: #5d715f; }
+    .modal-inner { padding: 25px 28px 31px; }.modal-inner h2 { font-size: 33px; line-height: 1.13; letter-spacing: -.06em; margin: 0 0 12px; }.modal-inner p { line-height: 1.8; color: #6d8071; font-size: 14px; }.modal-callout { background: #edf5e1; border: 1px solid #dce9cf; border-radius: 12px; padding: 16px 18px; margin: 21px 0; line-height: 1.6; color: #45633b; font-size: 13px; }.modal-foot { color: #a0aca0; font-size: 11px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+    @media (max-width: 1180px) {
+      .container { width: min(1100px, calc(100% - 64px)); }
+      .hero-grid { gap: 16px; }.hero h1 { font-size: clamp(60px, 6.8vw, 78px); }
+      .hero-stage { transform: scale(.94); transform-origin: center left; }
+      .float-pace { right: -9px; }
+    }
+    @media (max-width: 920px) {
+      .nav-links { gap: 18px; }.hero { padding: 70px 0 84px; }.hero-grid { grid-template-columns: 1fr; gap: 33px; }
+      .hero h1 { max-width: 650px; }.hero-lead { max-width: 580px; }.hero-stage { max-width: 655px; margin: auto; width: 100%; transform: none; }
+      .steps { gap: 12px; }.step { padding: 22px 19px; }.features-grid { grid-template-columns: 1fr 1fr; }.feature:first-child { grid-row: auto; min-height: 350px; }
+      .roadmap-grid { gap: 32px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 36px); }.nav { min-height: 67px; }.brand { font-size: 22px; }.nav-links, .nav .nav-action { display: none; }.menu-toggle { display: inline-flex; }
+      .mobile-links { display: none; padding: 14px 18px 22px; border-top: 1px solid var(--border); }.mobile-links.open { display: grid; gap: 10px; }
+      .mobile-links a { display: block; font-size: 13px; font-weight: 700; padding: 10px 8px; }.mobile-links .nav-action { color: white; display: flex; width: max-content; }
+      .hero { padding: 55px 0 62px; }.hero-copy { padding: 0; }.hero h1 { font-size: clamp(55px, 13vw, 77px); margin: 20px 0 19px; }.hero-lead { font-size: 15px; line-height: 1.7; }
+      .hero-stage { padding: 13px 0 24px; }.halo { width: 290px; height: 290px; right: -6px; top: 0; }.app-body { grid-template-columns: 115px minmax(0,1fr); min-height: 333px; }.app-rail { padding: 17px 8px 10px; }.rail-item { padding: 9px 3px; gap: 5px; font-size: 8px; }.rail-icon { width: 10px; height: 10px; }.rail-heading { font-size: 7px; }.mini-progress { padding: 8px 6px; }.lesson-pane { padding: 20px 13px 17px; }.lesson-pane h3 { font-size: 20px; }.lesson-pane p { font-size: 9px; }.float-pace { width: 136px; top: -5px; right: -4px; padding: 10px; }.float-pace .main { font-size: 13px; }.float-badge { bottom: 9px; left: -6px; padding: 9px 11px; }
+      .principles-inner { grid-template-columns: 1fr; padding: 12px 0; }.principle { justify-content: flex-start; padding: 13px 12px; }.principle:not(:last-child)::after { width: calc(100% - 24px); height: 1px; top: auto; bottom: 0; left: 12px; }.section { padding: 77px 0; }.section-heading h2, .roadmap .section-heading h2 { font-size: clamp(39px, 9.5vw, 50px); }
+      .steps, .demo-grid, .roadmap-grid { grid-template-columns: 1fr; }.steps { margin-top: 30px; }.step { min-height: 270px; }.step-visual { max-width: 430px; }.demo-wrap { padding: 76px 0; }.demo-grid { margin-top: 31px; }.demo-input-panel, .preview-panel { padding: 22px; }
+      .features-grid { grid-template-columns: 1fr; }.feature { min-height: 200px; }.feature:first-child { min-height: 420px; }.roadmap { padding: 75px 0; }.roadmap-grid { gap: 34px; }.roadmap-line { grid-template-columns: 73px 1fr; padding: 19px; gap: 12px; }
+      .closing { padding: 78px 0 88px; }.closing h2 { font-size: clamp(45px, 10.5vw, 65px); }.footer-row { flex-wrap: wrap; }.footer-links { order: 2; width: 100%; }
+    }
+    @media (max-width: 390px) { .hero h1 { font-size: 52px; }.app-body { grid-template-columns: 94px 1fr; }.rail-item { font-size: 7px; }.float-pace { right: -4px; }.lesson-pane h3 { font-size: 18px; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Wayline home"><span class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 18L11.5 5.5L14.5 12L19 5" stroke="#d7ee85" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="5" r="2" fill="#d7ee85"/></svg></span>wayline<span style="color:#90a874">.</span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#how">How it works</a><a href="#demo">Try the concept</a><a href="#benefits">Why Wayline</a></nav>
+      <a class="nav-action" href="#demo">Explore the demo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mobileLinks" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#1c2a23" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="mobile-links" id="mobileLinks" aria-label="Mobile navigation"><a href="#how">How it works</a><a href="#demo">Try the concept</a><a href="#benefits">Why Wayline</a><a class="nav-action" href="#demo">Explore the demo →</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> The learning platform that starts with you</span>
+          <h1>Any curiosity.<br>A clear <em>way<br>forward.</em></h1>
+          <p class="hero-lead">What if learning anything felt less overwhelming? Meet your personal AI learning companion: a clear path, lessons at your level, and progress you can actually see.</p>
+          <div class="hero-actions"><a class="button-primary" href="#demo">Build a sample path <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="button-secondary" href="#how">See how it works <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 10 7-10 7V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
+          <div class="micro-proof"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> No endless course catalogs. Just your next step.</div>
+        </div>
+        <div class="hero-stage" aria-label="Illustration of the learning dashboard">
+          <div class="halo"></div>
+          <div class="app-window">
+            <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-url">wayline / your learning space</span></div>
+            <div class="app-body">
+              <div class="app-rail"><div class="rail-heading">YOUR LEARNING</div><div class="rail-item active"><span class="rail-icon"></span> My learning</div><div class="rail-item"><span class="rail-icon"></span> My progress</div><div class="rail-separator"></div><div class="rail-heading">CURRENT PATH</div><div class="rail-item"><span style="color:#8bab72">✓</span> Foundations</div><div class="rail-item"><span style="color:#8bab72">✓</span> Core concepts</div><div class="rail-item active"><span style="color:#678a4a">◉</span> AI agents</div><div class="rail-item"><span style="color:#aab8a9">○</span> What's next</div><div class="mini-progress"><span class="k">Your progress</span><div class="v">38%</div><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+              <div class="lesson-pane"><div class="lesson-overline">MODULE 03 · LESSON 02</div><h3>How AI agents<br>make decisions</h3><div class="lesson-meta">11 min read &nbsp;·&nbsp; At your pace</div><div class="lesson-divider"></div><h4>From prompts to actions</h4><p>Unlike a traditional chatbot, an AI agent can take steps toward a goal, use tools, and learn from each result.</p><p>Think of it as a loop: understand the task, decide what to do, take action, then evaluate what happened.</p><div class="lesson-note"><span class="spark">✦</span><div><strong>Key idea</strong><small>Agents don't just generate answers. They can carry out multi-step workflows.</small></div></div><div class="lesson-bottom"><span>← Previous lesson</span><span class="next-pill">Complete & continue →</span></div></div>
+            </div>
+          </div>
+          <div class="float-card float-pace"><div class="caption">MADE FOR YOUR SCHEDULE</div><div class="main"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#6e9351" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="#6e9351" stroke-width="1.8" stroke-linecap="round"/></svg> 20 min / day</div><div class="small">One focused session at a time</div></div>
+          <div class="float-card float-badge"><div class="round"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12 5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Another lesson down!</strong><span>You're making progress.</span></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="principles"><div class="container principles-inner"><div class="principle"><div class="num">01</div><div><strong>Your goal</strong><span>Whatever you want to understand</span></div></div><div class="principle"><div class="num">02</div><div><strong>Your starting point</strong><span>Skip what you already know</span></div></div><div class="principle"><div class="num">03</div><div><strong>Your pace</strong><span>Fit learning into your real life</span></div></div></div></div>
+    <section class="section" id="how"><div class="container"><div class="section-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> How it works</span><h2>Less figuring out <em>how.</em><br>More getting to <em>know.</em></h2><p>No searching for the perfect course, no guessing what comes next. Just a few simple steps from a question to a learning plan made for you.</p></div><div class="steps"><article class="step"><span class="step-num">STEP 01</span><h3>Start with curiosity.</h3><p>Tell us what you'd like to learn. A topic, a skill, or an ambitious idea.</p><div class="step-visual"><div class="step-input">I want to understand AI agents<span class="cursor"></span></div></div></article><article class="step"><span class="step-num">STEP 02</span><h3>Make it personal.</h3><p>A few thoughtful questions about your experience, goal, and available time.</p><div class="step-visual"><div class="options-row"><span class="option">Just starting</span><span class="option selected">Know the basics ✓</span><span class="option">Experienced</span></div></div></article><article class="step"><span class="step-num">STEP 03</span><h3>Follow your own path.</h3><p>Get a clear sequence of lessons, make progress, and always know what's next.</p><div class="step-visual"><div class="step-lesson"><span class="step-check">✓</span> What is an AI agent? <b>Done</b></div><div class="step-lesson"><span class="step-check">✓</span> Tools and actions <b>Done</b></div><div class="step-lesson"><span class="step-check" style="background:#e5e9e1;color:#76956b">→</span> Agent workflows <b>Next</b></div></div></article></div></div></section>
+    <section class="demo-wrap" id="demo"><div class="container"><div class="section-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> An interactive concept preview</span><h2>See where curiosity<br><em>could take you.</em></h2><p>Pick something to learn, set your pace, and explore what your own learning path might look like.</p></div><div class="demo-grid"><div class="demo-input-panel"><label for="topicInput" class="field-label">What would you like to learn?</label><textarea id="topicInput" maxlength="120" placeholder="I want to learn something new...">I want to understand AI agents</textarea><div class="helper">Or start with an idea:</div><div class="topic-pills" id="topicPills"><button class="topic-pill active" data-topic="agents" type="button">AI Agents</button><button class="topic-pill" data-topic="spanish" type="button">Spanish</button><button class="topic-pill" data-topic="photo" type="button">Photography</button><button class="topic-pill" data-topic="data" type="button">Data Analysis</button></div><div class="form-sep"></div><div class="field-label">How long is a good learning session?</div><div class="field-sub">There's no perfect pace. Pick yours.</div><div class="duration-group" role="group" aria-label="Session duration"><button type="button" class="duration-btn" aria-pressed="false" data-duration="10">10 min</button><button type="button" class="duration-btn" aria-pressed="true" data-duration="20">20 min</button><button type="button" class="duration-btn" aria-pressed="false" data-duration="30">30 min</button><button type="button" class="duration-btn" aria-pressed="false" data-duration="45">45 min</button></div><div class="select-row"><label for="levelSelect">Your current level</label><select id="levelSelect"><option value="Beginner">Just getting started</option><option value="Some experience" selected>I know the basics</option><option value="Advanced">I have experience</option></select></div><button id="generateBtn" class="generate-btn" type="button">Generate sample path <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="demo-disclaimer">This is a product concept demo using illustrative sample content, not live AI generation.</p></div><div class="preview-panel" aria-live="polite" aria-atomic="true"><div class="preview-top"><span class="tiny">YOUR LEARNING PATH</span><span class="preview-chip">PERSONALIZED PREVIEW ✦</span></div><h3 id="pathTitle">Understanding AI Agents</h3><div class="preview-sub" id="pathSubtitle">A structured journey from the basics to practical concepts · 20-minute lessons</div><div id="moduleList" class="module-list"></div><div class="preview-foot"><div><strong id="pathCount">9 lessons, 3 modules</strong><small id="pathMeta">Some experience · 20-minute sessions</small></div><button type="button" class="lesson-preview-btn" id="previewLesson">Preview a lesson <span aria-hidden="true">↗</span></button></div></div></div></div></section>
+    <section class="section" id="benefits"><div class="container"><div class="section-heading feature-head"><span class="eyebrow"><span class="eyebrow-dot"></span> Made for the way people really learn</span><h2>Not another library.<br><em>A learning companion.</em></h2><p>Built around the person doing the learning, not a fixed catalog of courses.</p></div><div class="features-grid"><article class="feature"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m4 12 8-8 8 8-8 8-8-8Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="feature-graphic"><div class="orbit-ring"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div><div class="orbit-center">Your<br>learning<br>path</div><span class="orbit-tag t1">Your goals</span><span class="orbit-tag t2">Your level</span><span class="orbit-tag t3">Your time</span></div><div><h3>One path.<br>Uniquely yours.</h3><p>Your interests, experience, and schedule shape the plan from day one.</p></div></article><article class="feature"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 5h10M7 10h10M7 15h7M5 3h14v18l-7-4-7 4V3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Lessons, not link dumps.</h3><p>Follow a thoughtful sequence of bite-sized explanations, examples, and key ideas.</p></div></article><article class="feature"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 19V5m0 14h18M7 14l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>See your progress.</h3><p>Know what you've covered and pick up exactly where you left off.</p></div></article><article class="feature"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><h3>Fits into a real day.</h3><p>Make meaningful progress in 10, 20, or 30 minutes at a time.</p></div></article><article class="feature"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h10M5 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m16 15 3 3 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><h3>Always know what's next.</h3><p>No more decision fatigue. Just open your current lesson and keep going.</p></div></article></div></div></section>
+    <section class="roadmap"><div class="container roadmap-grid"><div class="section-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> The product vision</span><h2>Start simple.<br><em>Keep growing.</em></h2><p>A focused first experience with room to become an increasingly capable learning companion.</p></div><div class="roadmap-lines"><article class="roadmap-line"><div class="roadmap-phase">First release</div><div><h3>Learn at your own pace</h3><p>Personalized learning paths, well-structured text lessons, and clear progress tracking.</p></div></article><article class="roadmap-line"><div class="roadmap-phase">Next</div><div><h3>Understand what sticks</h3><p>Knowledge checks, quizzes, and review sessions that help reveal where you need more practice.</p></div></article><article class="roadmap-line"><div class="roadmap-phase">Future</div><div><h3>Explore in more ways</h3><p>Audio lessons, visual explanations, interactive examples, and adaptive learning with an AI tutor.</p></div></article></div></div></section>
+    <section class="closing"><div class="container"><span class="eyebrow"><span class="eyebrow-dot"></span> Your next chapter starts here</span><h2>Big things start with<br><em>small lessons.</em></h2><p>You bring the curiosity. Wayline brings a clear place to start and a path to keep going.</p><a class="button-primary" href="#demo">Explore your learning path <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-row"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 18L11.5 5.5L14.5 12L19 5" stroke="#d7ee85" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="5" r="2" fill="#d7ee85"/></svg></span>wayline<span style="color:#90a874">.</span></a><span class="footer-note">A concept for a more personal kind of learning. © 2026</span><div class="footer-links"><a href="#how">How it works</a><a href="#demo">Concept demo</a><a href="#home">Back to top ↑</a></div></div></footer>
+  <dialog id="lessonDialog" aria-labelledby="dialogTitle"><div class="modal-top"><strong>Lesson preview · Illustrative content</strong><button class="close-modal" id="closeDialog" type="button" aria-label="Close lesson preview">×</button></div><div class="modal-inner"><h2 id="dialogTitle">Your first lesson</h2><p id="dialogText"></p><div class="modal-callout" id="dialogCallout"></div><div class="modal-foot">Concept preview only · Complete lessons and AI guidance are planned for the platform.</div></div></dialog>
+  <script>
+    (() => {
+      const sampleData = {
+        agents: { title: 'Understanding AI Agents', description: 'From core concepts to building useful workflows', chapters: [
+          ['Foundations', ['What is an AI agent?', 'Agents vs. chatbots', 'Goals, tools, and memory']],
+          ['How agents work', ['The agent loop', 'Function calling explained', 'Planning and reasoning']],
+          ['Putting it together', ['Designing agent workflows', 'Safety and guardrails', 'Your first agent project']]
+        ], firstLesson: 'What is an AI agent?', excerpt: 'An AI agent is a system that can pursue a goal by deciding what actions to take. Instead of producing one response and stopping, it can interact with tools and respond to results.', insight: 'The simplest way to think about an agent: goal → action → observation → next action.' },
+        spanish: { title: 'Spanish for Everyday Life', description: 'Build practical language skills step by step', chapters: [
+          ['Getting started', ['Sounds and pronunciation', 'Hello, goodbye, and introductions', 'Essential everyday words']],
+          ['Everyday conversations', ['Asking simple questions', 'Numbers, time, and dates', 'Ordering food and drinks']],
+          ['Speaking with confidence', ['Talking about your routine', 'Making plans', 'Putting conversations together']]
+        ], firstLesson: 'Sounds and pronunciation', excerpt: 'Spanish pronunciation is remarkably consistent once you learn a few patterns. Vowels usually have a clear, stable sound, which helps you read new words aloud.', insight: 'Start with the five vowel sounds: a, e, i, o, u. Small daily practice is more useful than memorizing long word lists.' },
+        photo: { title: 'Photography Fundamentals', description: 'Take better photos by understanding light and composition', chapters: [
+          ['See like a photographer', ['What makes a strong photo?', 'Finding and using light', 'Working with composition']],
+          ['Control your camera', ['Aperture and depth of field', 'Shutter speed and motion', 'Understanding ISO']],
+          ['Create with intention', ['Portraits and storytelling', 'Editing fundamentals', 'Your first photo series']]
+        ], firstLesson: 'What makes a strong photo?', excerpt: 'A compelling photograph does more than record what is in front of you. It directs attention through light, framing, and a clear point of interest.', insight: 'Before you press the shutter, ask: what do I want the viewer to notice first?' },
+        data: { title: 'Practical Data Analysis', description: 'Turn raw numbers into clear, useful insights', chapters: [
+          ['Thinking with data', ['Questions worth asking', 'Understanding datasets', 'Types of variables']],
+          ['Working with data', ['Cleaning messy data', 'Finding patterns', 'Averages and distributions']],
+          ['Sharing insights', ['Choosing the right chart', 'Explaining your findings', 'Your first analysis project']]
+        ], firstLesson: 'Questions worth asking', excerpt: 'Good data analysis begins before any calculations. Start with a clear question, decide what evidence would answer it, and understand the limits of your data.', insight: 'A useful analysis question is specific enough that real evidence could change your mind.' }
+      };
+      const topicInput = document.getElementById('topicInput');
+      const topicPills = document.getElementById('topicPills');
+      const durationButtons = [...document.querySelectorAll('.duration-btn')];
+      const levelSelect = document.getElementById('levelSelect');
+      const moduleList = document.getElementById('moduleList');
+      const dialog = document.getElementById('lessonDialog');
+      let duration = 20;
+      let current = sampleData.agents;
+      function normalizeTopic(input) {
+        let t = input.trim().replace(/^(i\s+want\s+to\s+(learn|understand|study|explore)|teach\s+me|learning)\s+/i,'').replace(/[.!?]+$/, '').trim();
+        if (!t) t = 'Something New';
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      }
+      function classify(input) {
+        const t = input.toLowerCase();
+        if (/(agent|llm|language model)/i.test(t)) return 'agents';
+        if (/(spanish|espa[ñn]ol)/i.test(t)) return 'spanish';
+        if (/(photo|camera|portrait)/i.test(t)) return 'photo';
+        if (/(data|analytic|statistics)/i.test(t)) return 'data';
+        return null;
+      }
+      function genericCourse(subject) {
+        return { title: 'Learning ' + subject, description: 'A personal introduction to ' + subject.toLowerCase(), chapters: [
+          ['Start with the essentials', ['What is ' + subject + '?', 'The ideas you need to know', 'The big picture']],
+          ['Build your understanding', ['Understanding the core concepts', 'A practical example', 'Common mistakes to avoid']],
+          ['Put it into practice', ['Applying what you learned', 'Making connections', 'Your next steps']]
+        ], firstLesson: 'What is ' + subject + '?', excerpt: 'Every subject gets easier when you begin with the big picture. In this introductory lesson, we would define the key ideas, explain why they matter, and connect them to examples you already understand.', insight: 'Your personal learning path starts with what you know today, then builds one concept at a time.' };
+      }
+      function render() {
+        document.getElementById('pathTitle').textContent = current.title;
+        document.getElementById('pathSubtitle').textContent = current.description + ' · ' + duration + '-minute lessons';
+        document.getElementById('pathCount').textContent = '9 lessons, 3 modules';
+        document.getElementById('pathMeta').textContent = levelSelect.value + ' · ' + duration + '-minute sessions';
+        moduleList.replaceChildren();
+        current.chapters.forEach(([chapterName, lessons], index) => {
+          const box = document.createElement('div'); box.className = 'module';
+          const heading = document.createElement('div'); heading.className = 'module-header';
+          const badge = document.createElement('span'); badge.className = 'module-number'; badge.textContent = String(index+1).padStart(2,'0');
+          const title = document.createElement('span'); title.textContent = chapterName;
+          const info = document.createElement('span'); info.className = 'module-info'; info.textContent = '3 lessons';
+          heading.append(badge,title,info); box.append(heading);
+          const items = document.createElement('div'); items.className = 'module-items';
+          lessons.forEach((lesson, i) => { const row = document.createElement('div'); row.className='module-lesson'; const l = document.createElement('span'); l.textContent = lesson; const time = document.createElement('b'); time.textContent = Math.max(5, duration-4+((i+index)%3)*3) + ' min'; row.append(l,time); items.append(row); });
+          box.append(items); moduleList.append(box);
+        });
+      }
+      topicPills.addEventListener('click', e => {
+        const pill = e.target.closest('button[data-topic]'); if (!pill) return;
+        const key = pill.dataset.topic;
+        const example = {agents:'I want to understand AI agents',spanish:'I want to learn Spanish',photo:'I want to learn photography',data:'I want to learn data analysis'};
+        topicInput.value = example[key];
+        topicPills.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b===pill));
+        current = sampleData[key]; render();
+      });
+      topicInput.addEventListener('input', () => topicPills.querySelectorAll('button').forEach(b => b.classList.remove('active')));
+      durationButtons.forEach(btn=>btn.addEventListener('click', () => { duration=Number(btn.dataset.duration); durationButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn))); render(); }));
+      levelSelect.addEventListener('change',render);
+      document.getElementById('generateBtn').addEventListener('click', () => {
+        const text = topicInput.value.trim(); if (!text) { topicInput.focus(); return; }
+        const key = classify(text); current = key ? sampleData[key] : genericCourse(normalizeTopic(text)); render();
+        const preview = document.querySelector('.preview-panel'); preview.animate([{transform:'translateY(7px)',opacity:.78},{transform:'translateY(0)',opacity:1}],{duration:280,easing:'ease-out'});
+        if(window.innerWidth<700) preview.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      });
+      document.getElementById('previewLesson').addEventListener('click', () => {document.getElementById('dialogTitle').textContent=current.firstLesson;document.getElementById('dialogText').textContent=current.excerpt;document.getElementById('dialogCallout').textContent='KEY IDEA · '+current.insight;if(typeof dialog.showModal==='function')dialog.showModal();});
+      document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+      const toggle=document.getElementById('menuToggle'), mobile=document.getElementById('mobileLinks');
+      toggle.addEventListener('click',()=>{const open=mobile.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+      mobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobile.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+      render();
+    })();
+  </script>
+</body>
+</html>
