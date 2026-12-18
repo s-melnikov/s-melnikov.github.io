@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080e17">
+  <meta name="theme-color" content="#f5f6f8">
   <meta name="description" content="Serhii Melnykov — senior full-stack and applied AI engineer in Prague with 13+ years of experience building SaaS products, production LLM applications and document automation.">
   <meta name="author" content="Serhii Melnykov">
   <meta property="og:title" content="Serhii Melnykov — Senior Full-Stack &amp; Applied AI Engineer">
@@ -13,113 +13,215 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Serhii Melnykov, home"><span>S</span><span>M</span><span class="brand-dot">.</span></a>
-    <div class="identity"><strong>Serhii Melnykov</strong><span>Senior Full-Stack &amp; Applied AI Engineer</span></div>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="Serhii Melnykov, home">sm<span>.</span></a>
     <nav class="navigation" aria-label="Primary navigation">
-      <a href="#work">Work</a>
       <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
     </nav>
-    <a class="header-contact" href="mailto:serhii.melnykov@proton.me">Get in touch <span aria-hidden="true">↗</span></a>
+    <a class="header-contact" href="mailto:serhii.melnykov@proton.me">Let’s talk <span aria-hidden="true">↗</span></a>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-main">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Prague, Czech Republic</p>
-        <h1 id="hero-title">I build<br><span>full-stack</span><br>AI products<span class="accent-dot">.</span></h1>
-        <div class="hero-bottom">
-          <p>I’m Serhii Melnykov, a senior full-stack and applied AI engineer. I build SaaS products with React, TypeScript and Node.js, including LLM-powered chat and financial document automation.</p>
-          <a class="text-action" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow location">Prague, Czech Republic</p>
+        <p class="hero-intro">Hi, I’m Serhii Melnykov.</p>
+        <h1 id="hero-title">Thoughtful interfaces.<br>Reliable systems.<br><span>Real-world AI.</span></h1>
+        <p class="hero-description">Senior Full-Stack &amp; Applied AI Engineer. I build SaaS products with React, TypeScript and Node.js, including LLM-powered chat and financial document automation.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="mailto:serhii.melnykov@proton.me">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="text-action" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="availability">Prague office &amp; hybrid roles · Open to remote</p>
+      </div>
+
+      <div class="stack" id="engineering-stack" data-active="frontend" aria-hidden="true">
+        <div class="stack-caption"><span>The way I build</span><span id="stack-position">01 / 03</span></div>
+        <div class="stack-card" data-layer="ai">
+          <div class="stack-card-label"><span><b>✧</b> Intelligence</span><span>03</span></div>
+          <strong>AI that fits the product.</strong>
+          <p>LLM integrations · RAG · embeddings</p>
+          <div class="signal-line"></div>
+        </div>
+        <div class="stack-card" data-layer="backend">
+          <div class="stack-card-label"><span><b>⌘</b> Systems</span><span>02</span></div>
+          <strong>The work behind the screen.</strong>
+          <p>Node.js · APIs · data · queues</p>
+          <div class="system-flow"><span>API</span> → <span>QUEUE</span> → <span>DATA</span></div>
+        </div>
+        <div class="stack-card" data-layer="frontend">
+          <div class="stack-card-label"><span><b>⌑</b> Interfaces</span><span>01</span></div>
+          <strong>Where people meet the product.</strong>
+          <p>React · TypeScript · frontend architecture</p>
+          <div class="interface-preview">
+            <span class="preview-sidebar"></span>
+            <span class="preview-content"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="preview-code">&lt;/&gt;</span>
+          </div>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="Professional summary">
-        <div class="panel-top"><span>Engineering profile</span></div>
-        <div class="experience"><strong>13<span>+</span></strong><span>years of<br>experience</span></div>
-        <div class="panel-detail"><span>Applied AI</span><p>LLM integration, document retrieval and OCR, model usage and cost monitoring.</p></div>
-        <div class="panel-detail"><span>Selected stack</span><p>React, TypeScript, Node.js, Bun, PostgreSQL, MongoDB and Redis.</p></div>
-      </aside>
     </section>
 
-    <section class="work section" id="work" aria-labelledby="work-title">
-      <div class="section-intro"><span class="section-index">01 / EXPERIENCE</span></div>
-      <div class="section-title-row"><h2 id="work-title">Selected work<span class="accent-dot">.</span></h2></div>
-      <div class="work-list">
+    <dl class="stats wrap" aria-label="Experience at a glance">
+      <div><dt>Years in JavaScript</dt><dd class="stat-number">13<span>+</span></dd></div>
+      <div><dt>Years working with React</dt><dd class="stat-number">8<span>+</span></dd></div>
+      <div><dt>Years working with Node.js</dt><dd class="stat-number">3<span>+</span></dd></div>
+      <div><dt class="eyebrow">My sweet spot</dt><dd>Frontend depth.<br>Full-stack perspective.</dd></div>
+    </dl>
+
+    <section class="expertise section wrap" id="expertise" aria-labelledby="expertise-title">
+      <header class="section-header">
+        <div><p class="eyebrow">01 / Expertise</p><h2 id="expertise-title">One language.<br>A broad perspective.</h2></div>
+        <p>Deepest in the frontend.<br>Comfortable across the stack.</p>
+      </header>
+      <div class="expertise-tabs" role="tablist" aria-label="Areas of expertise" hidden>
+        <button id="tab-frontend" type="button" role="tab" aria-controls="frontend" aria-selected="true">Frontend <span aria-hidden="true">01</span></button>
+        <button id="tab-backend" type="button" role="tab" aria-controls="backend" aria-selected="false" tabindex="-1">Backend &amp; cloud <span aria-hidden="true">02</span></button>
+        <button id="tab-ai" type="button" role="tab" aria-controls="ai" aria-selected="false" tabindex="-1">Applied AI <span aria-hidden="true">03</span></button>
+      </div>
+      <article class="expertise-panel" id="frontend" aria-labelledby="frontend-title">
+        <div>
+          <p class="discipline">My core discipline</p>
+          <h3 id="frontend-title">Interfaces built with care.</h3>
+          <p>React and TypeScript are at the center of my work, from application structure, state management and routing to reusable design systems and mobile-first UI.</p>
+        </div>
+        <ul class="tags" aria-label="Frontend technologies">
+          <li>React</li><li>TypeScript</li><li>JavaScript</li><li>Next.js</li><li>Redux Toolkit</li><li>Zustand</li><li>React Native</li><li>Expo</li>
+        </ul>
+      </article>
+      <article class="expertise-panel" id="backend" aria-labelledby="backend-title">
+        <div>
+          <p class="discipline">Beyond the interface</p>
+          <h3 id="backend-title">The systems that make it work.</h3>
+          <p>I build services, APIs and background jobs and work with the databases, deployment pipelines and monitoring behind production web apps.</p>
+        </div>
+        <ul class="tags" aria-label="Backend and cloud technologies">
+          <li>Node.js</li><li>NestJS</li><li>Bun</li><li>Hono</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>BullMQ</li><li>GraphQL</li><li>Supabase</li><li>Railway</li><li>Cloudflare Workers</li><li>Docker</li><li>GitHub Actions</li><li>Sentry</li>
+        </ul>
+      </article>
+      <article class="expertise-panel" id="ai" aria-labelledby="ai-title">
+        <div>
+          <p class="discipline">Applied AI</p>
+          <h3 id="ai-title">Language models meet real products.</h3>
+          <p>I integrate language models into products for tasks like document retrieval, extracting structured data with OCR, and managing conversation context.</p>
+        </div>
+        <ul class="tags" aria-label="Applied AI technologies">
+          <li>OpenRouter</li><li>Groq</li><li>Fireworks AI</li><li>RAG</li><li>Embeddings</li><li>Vector search</li><li>OCR</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="section-header" id="work">
+          <div><p class="eyebrow">02 / Experience &amp; practice</p><h2 id="experience-title">Engineering in context.</h2></div>
+          <p>Professional work, hands-on projects,<br>and what I’m exploring next.</p>
+        </header>
+
         <article class="work-item">
-          <span class="work-number">01</span>
-          <div class="work-company">
+          <div class="work-identity"><span class="work-logo" aria-hidden="true">tp.</span><p class="eyebrow">Professional experience</p></div>
+          <div class="work-details">
             <h3>Twin Pines Apps</h3>
-            <h3><a href="https://chatcrafter.ai" target="_blank" rel="noopener noreferrer">ChatCrafter<span aria-hidden="true">↗</span></a></h3>
-            <h3><a href="https://awelio.io" target="_blank" rel="noopener noreferrer">Awelio<span aria-hidden="true">↗</span></a></h3>
-            <span>Full-stack Developer</span>
+            <p class="work-role">Full-Stack Developer</p>
+            <p>Built and operated <a href="https://chatcrafter.ai" target="_blank" rel="noopener noreferrer">ChatCrafter</a>, a commercial AI chat platform with model switching through OpenRouter and document-based RAG. Built internal tools to monitor LLM usage and cost.</p>
+            <p>Extended <a href="https://awelio.io" target="_blank" rel="noopener noreferrer">Awelio</a>, a fitness app for iOS, Android and web, using React Native and Expo, and managed its App Store and Google Play releases.</p>
+            <ul class="tags" aria-label="Twin Pines Apps technologies"><li>React</li><li>Bun</li><li>Supabase</li><li>OpenRouter</li><li>Expo</li></ul>
           </div>
-          <p class="work-description">
-            Built and operated ChatCrafter, a commercial AI chat platform with model switching through OpenRouter and document-based retrieval-augmented generation (RAG). Built internal tools to monitor LLM usage and cost.
-            Extended Awelio, a fitness app for iOS, Android and web, using React Native and Expo, and managed its App Store and Google Play releases.
-          </p>
-          <span class="work-period"><time datetime="2026-03">Mar 2026</time> – <time datetime="2026-12">Dec 2026</time></span>
+          <p class="work-period"><time datetime="2026-03">Mar 2026</time> – <time datetime="2026-12">Dec 2026</time></p>
         </article>
         <article class="work-item">
-          <span class="work-number">02</span>
-          <div class="work-company">
-            <img src="images/booke.svg" alt="" loading="lazy">
-            <h3><a href="https://booke.ai" target="_blank" rel="noopener noreferrer">Booke.ai <span aria-hidden="true">↗</span></a></h3>
-            <span>Full-stack Developer</span>
+          <div class="work-identity"><span class="work-logo booke"><img src="images/booke.svg" alt="" width="28" height="28" loading="lazy"></span><p class="eyebrow">Professional experience</p></div>
+          <div class="work-details">
+            <h3><a href="https://booke.ai" target="_blank" rel="noopener noreferrer">Booke.ai</a></h3>
+            <p class="work-role">Full-Stack Developer</p>
+            <p>Built workflows that used OCR and LLMs to extract data from financial documents and vector search to categorize transactions. Developed NestJS services and BullMQ jobs, optimized MongoDB queries, and integrated QuickBooks, Xero and Zoho. Led a React redesign with a reusable design system.</p>
+            <ul class="tags" aria-label="Booke.ai technologies"><li>React</li><li>NestJS</li><li>BullMQ</li><li>MongoDB</li><li>LLM integration</li></ul>
           </div>
-          <p class="work-description">Built workflows that used OCR and LLMs to extract data from financial documents and vector search over transaction history to categorize transactions. Developed NestJS services and BullMQ jobs, optimized MongoDB queries, and integrated QuickBooks, Xero and Zoho. Led a React redesign with a reusable design system.</p>
-          <span class="work-period"><time datetime="2021-12">Dec 2021</time> – <time datetime="2026-02">Feb 2026</time></span>
+          <p class="work-period"><time datetime="2021-12">Dec 2021</time> – <time datetime="2026-02">Feb 2026</time></p>
         </article>
         <article class="work-item">
-          <span class="work-number">03</span>
-          <div class="work-company"><img src="images/choice.svg" alt="" loading="lazy"><h3><a href="https://choiceqr.com" target="_blank" rel="noopener noreferrer">Choice <span aria-hidden="true">↗</span></a></h3><span>Frontend Developer</span></div>
-          <p class="work-description">Built a mobile-first ordering app with React and Redux for digital menus, orders, online payments, delivery and tips. Developed restaurant tools for managing menus, orders and reservations.</p>
-          <span class="work-period"><time datetime="2020-09">Sep 2020</time> – <time datetime="2021-11">Nov 2021</time></span>
+          <div class="work-identity"><span class="work-logo choice"><img src="images/choice.svg" alt="" width="28" height="28" loading="lazy"></span><p class="eyebrow">Professional experience</p></div>
+          <div class="work-details">
+            <h3><a href="https://choiceqr.com" target="_blank" rel="noopener noreferrer">Choice</a></h3>
+            <p class="work-role">Frontend Developer</p>
+            <p>Built a mobile-first ordering app with React and Redux for digital menus, orders, online payments, delivery and tips. Developed restaurant tools for managing menus, orders and reservations.</p>
+            <ul class="tags" aria-label="Choice technologies"><li>React</li><li>Redux</li></ul>
+          </div>
+          <p class="work-period"><time datetime="2020-09">Sep 2020</time> – <time datetime="2021-11">Nov 2021</time></p>
         </article>
         <article class="work-item">
-          <span class="work-number">04</span>
-          <div class="work-company"><img src="images/davincits.svg" alt="" loading="lazy"><h3><a href="https://davincits.com" target="_blank" rel="noopener noreferrer">DaVinci Travel System <span aria-hidden="true">↗</span></a></h3><span>Senior Frontend Developer</span></div>
-          <p class="work-description">Developed three React and Redux apps for group hotel bookings. Created a shared design system and published its component library as an internal npm package. Migrated the apps from REST to GraphQL and used subscriptions for real-time updates.</p>
-          <span class="work-period"><time datetime="2019-01">Jan 2019</time> – <time datetime="2021-11">Nov 2021</time></span>
+          <div class="work-identity"><span class="work-logo davinci"><img src="images/davincits.svg" alt="" width="28" height="28" loading="lazy"></span><p class="eyebrow">Professional experience</p></div>
+          <div class="work-details">
+            <h3><a href="https://davincits.com" target="_blank" rel="noopener noreferrer">DaVinci Travel System</a></h3>
+            <p class="work-role">Senior Frontend Developer</p>
+            <p>Developed three React and Redux apps for group hotel bookings. Created a shared design system and published its component library as an internal npm package. Migrated the apps from REST to GraphQL and used subscriptions for real-time updates.</p>
+            <ul class="tags" aria-label="DaVinci Travel System technologies"><li>React</li><li>Redux</li><li>GraphQL</li><li>Design systems</li></ul>
+          </div>
+          <p class="work-period"><time datetime="2019-01">Jan 2019</time> – <time datetime="2021-11">Nov 2021</time></p>
         </article>
+
+        <aside class="exploration" aria-labelledby="exploration-title">
+          <div>
+            <p class="eyebrow">What I’m exploring</p>
+            <h3 id="exploration-title">From AI integrations to useful learning experiences.</h3>
+            <p><a href="sites/wayline/">Wayline</a> is a concept for an AI-powered learning platform that turns a goal into a personalized plan with lessons and progress tracking.</p>
+          </div>
+          <p class="code-sample" aria-hidden="true">learn<span>(</span>anything<span>)</span><small>→ one step at a time</small></p>
+        </aside>
       </div>
     </section>
 
-    <section class="expertise section" id="expertise" aria-labelledby="expertise-title">
-      <div class="section-intro"><span class="section-index">02 / EXPERTISE</span></div>
-      <div class="section-title-row"><h2 id="expertise-title">What I do<span class="accent-dot">.</span></h2></div>
-      <div class="capabilities">
-        <article><h3>Applied AI</h3><p>OpenRouter, Groq and Fireworks AI<br>RAG, embeddings and vector search<br>OCR and structured data extraction<br>Conversation context management</p></article>
-        <article><h3>Frontend &amp; mobile</h3><p>React, Next.js and TypeScript<br>Redux Toolkit and Zustand<br>React Native and Expo<br>Design systems and mobile-first UI</p></article>
-        <article><h3>Backend &amp; data</h3><p>Node.js, NestJS, Bun and Hono<br>REST and GraphQL<br>PostgreSQL and MongoDB<br>Redis and BullMQ</p></article>
-        <article><h3>Production</h3><p>GitHub Actions and Docker<br>Railway and Cloudflare Workers<br>Sentry and production monitoring<br>Supabase Auth and Storage</p></article>
+    <section class="about section wrap" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">03 / A little about me</p>
+        <h2 id="about-title">A frontend engineer.<br>With a wider lens.</h2>
+      </div>
+      <div class="about-copy">
+        <p class="about-lead">I’m Serhii, a JavaScript developer based in Prague. Over 13 years, my work has expanded from frontend development into backend systems and AI integrations.</p>
+        <p>I use Codex, Claude Code and Cursor to plan features, refactor code and debug. I define requirements and constraints in advance, then review changes for correctness, security and fit with the codebase before shipping.</p>
+        <dl class="about-facts">
+          <div><dt class="eyebrow">Based in</dt><dd>Prague, Czech Republic</dd></div>
+          <div><dt class="eyebrow">Role focus</dt><dd>Senior Full-Stack / Applied AI</dd></div>
+          <div><dt class="eyebrow">Work preference</dt><dd>Office &amp; hybrid in Prague</dd></div>
+          <div><dt class="eyebrow">Beyond code</dt><dd>Board games &amp; technology</dd></div>
+          <div><dt class="eyebrow">Education</dt><dd>Bachelor’s in Computer Software Engineering, Odessa National Telecommunications Academy (2018–2022)</dd></div>
+          <div><dt class="eyebrow">Languages</dt><dd>English B2, Czech A2, Ukrainian and Russian (native)</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="section-intro"><span class="section-index">03 / ABOUT</span></div>
-      <div class="about-content"><span class="about-symbol" aria-hidden="true">03</span><div>
-        <h2 id="about-title">How I use AI in <span>development.</span></h2>
-        <p>I use Codex, Claude Code and Cursor to plan features, refactor code and debug. Before asking an agent to implement a change, I define the requirements and constraints. I use <code>AGENTS.md</code> to document project conventions and testing instructions, then review the changes for correctness, security and fit with the existing codebase before shipping.</p>
-        <p>I have a bachelor’s degree in Computer Software Engineering from Odessa National Telecommunications Academy (2018–2022). I speak English at B2 and Czech at A2. Ukrainian and Russian are my native languages.</p>
-      </div></div>
-    </section>
-
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="section-intro"><span class="section-index">04 / CONTACT</span><p>Have something in mind?</p></div>
-      <h2 id="contact-title">Let’s build<br>something that <span>matters.</span></h2>
-      <a class="contact-email" href="mailto:serhii.melnykov@proton.me">serhii.melnykov@proton.me <span aria-hidden="true">↗</span></a>
-      <div class="socials" aria-label="Social links"><a href="https://github.com/s-melnikov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/mlnkv" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="cv/">Résumé ↗</a></div>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Let’s build something useful</p>
+        <h2 id="contact-title">Have a role in mind?<br>Let’s talk.</h2>
+        <p>React, full-stack JavaScript, or a product bringing AI into everyday work. I’d be happy to hear more.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-light" id="contact-email" href="mailto:serhii.melnykov@proton.me">Email me <span aria-hidden="true">↗</span></a>
+        <button class="copy-email" type="button" hidden>Copy email address <span aria-hidden="true">⧉</span></button>
+        <p id="copy-status" role="status"></p>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><p>© <span id="current-year">2026</span> Serhii Melnykov</p><a href="#top">Back to top ↑</a><p>Prague, Czech Republic</p></footer>
-  <script src="script.js"></script>
+  <footer class="site-footer wrap">
+    <a class="brand" href="#top" aria-label="Serhii Melnykov, home">sm<span>.</span></a>
+    <p>© <span id="current-year">2026</span> Serhii Melnykov</p>
+    <nav class="footer-links" aria-label="Profile links">
+      <a href="https://github.com/s-melnikov" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/mlnkv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="cv/">Résumé</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </nav>
+  </footer>
 </body>
 </html>
