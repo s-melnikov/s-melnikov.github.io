@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081517">
+  <title>Innsmouth · The Stolen Child — Gamebook Journal</title>
+  <link rel="preload" href="assets/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="journal.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Innsmouth <span>The Stolen Child</span></h1>
+  </header>
+
+  <main>
+    <nav aria-label="Journal sheets">
+      <a href="#investigation" aria-current="page">
+        <svg aria-hidden="true"><use href="#lens"></use></svg>Investigation
+      </a>
+      <a href="#equipment">
+        <svg aria-hidden="true"><use href="#bag"></use></svg>Equipment
+      </a>
+      <a href="#encounters">
+        <svg aria-hidden="true"><use href="#swords"></use></svg>Encounters
+      </a>
+    </nav>
+    <div class="paper">
+      <header class="sheet-heading">
+        <h2>Investigation Sheet</h2>
+        <span class="save-state" role="status"></span>
+      </header>
+      <noscript>Enable JavaScript to edit and save your sheets.</noscript>
+
+      <section id="sheet-investigation" aria-label="Investigation">
+        <div class="vital" id="health">
+          <span class="trail" aria-hidden="true"></span>
+          <button type="button" class="history-toggle" aria-expanded="false" aria-controls="history">
+            <svg aria-hidden="true"><use href="#clock"></use></svg>History
+          </button>
+        </div>
+        <div id="history" hidden>
+          <ol aria-label="Health history"></ol>
+          <button type="button" class="action" id="undo">Undo last change</button>
+        </div>
+        <div class="stats"></div>
+        <div class="vital" id="conspicuousness"></div>
+        <label class="notes">
+          <span><svg aria-hidden="true"><use href="#pen"></use></svg>Notes</span>
+          <textarea rows="4" spellcheck="false"></textarea>
+        </label>
+      </section>
+
+      <section id="sheet-equipment" aria-label="Equipment" hidden>
+        <p class="weight-total">Total weight <output>0</output> <span>Weight Points</span></p>
+        <div class="ledger items">
+          <div class="row headings" aria-hidden="true">
+            <span>Items</span><span>Weight Points</span>
+          </div>
+          <div class="entries"></div>
+        </div>
+        <button type="button" class="action add">+ Add item</button>
+      </section>
+
+      <section id="sheet-encounters" aria-label="Encounters" hidden>
+        <div class="ledger enemies">
+          <div class="row headings" aria-hidden="true">
+            <span>Enemy</span><span>Sp</span><span>Accuracy</span><span>Damage</span><span>Health</span>
+          </div>
+          <div class="entries"></div>
+        </div>
+        <button type="button" class="action add">+ Add enemy</button>
+      </section>
+    </div>
+
+    <footer>
+      <button type="button" class="reset">
+        <svg aria-hidden="true"><use href="#restart"></use></svg>New game
+      </button>
+    </footer>
+  </main>
+
+  <dialog aria-labelledby="question">
+    <h2 id="question">Confirm change</h2>
+    <p></p>
+    <form method="dialog">
+      <button type="submit" class="action" value="cancel" autofocus>Cancel</button>
+      <button type="submit" class="action confirm" value="confirm">Confirm</button>
+    </form>
+  </dialog>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="lens" viewBox="0 0 24 24">
+      <circle cx="9.5" cy="9.5" r="7"></circle>
+      <path d="M5.5 9.5a4 4 0 0 1 4-4M14 15.5l6.5 6.5 1.5-1.5-6.5-6.5"></path>
+    </symbol>
+    <symbol id="bag" viewBox="0 0 24 24">
+      <path d="M8 6V4q0-1 1-1h6q1 0 1 1v2M2 7q0-1 1-1h18q1 0 1 1v5H2ZM3 12v8h18v-8M7 10v5m10-5v5"></path>
+    </symbol>
+    <symbol id="swords" viewBox="0 0 24 24">
+      <path d="m16 18-13-13V2l3 1 12 13m-4 4 6-6m-3 3 5 5M8 10l-6-5M14 7l4-4 4-1-1 4-4 4M10 14l-4 4-2-2 4-4m-6 2 7 7m-4-4-4 5"></path>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v6l4 2"></path>
+    </symbol>
+    <symbol id="restart" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"></path>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 21C9 18 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-7 10-10 13Z"></path>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M1 12q11-15 22 0-11 15-22 0Z"></path>
+      <circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1"></circle>
+    </symbol>
+    <symbol id="pen" viewBox="0 0 24 24">
+      <path d="m3 21 4-12 9-4 3 3-4 9Zm0 0 7-7m5-10 2-2 5 5-2 2"></path>
+      <circle cx="11.5" cy="12.5" r="2"></circle>
+    </symbol>
+    <symbol id="trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"></path>
+    </symbol>
+  </svg>
+</body>
+</html>
